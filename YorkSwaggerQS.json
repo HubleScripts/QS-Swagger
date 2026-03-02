@@ -1,0 +1,82 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "2.0.0",
+    "title": "HubSpot Student Integration"
+  },
+  "host": "api.hubapi.com",
+  "basePath": "/crm/v3/objects",
+  "schemes": [ "https" ],
+  "paths": {
+    "/contacts": {
+      "post": {
+        "operationId": "createHubspotContact",
+        "produces": [ "application/json" ],
+        "consumes": [ "application/json" ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/HubspotRequest"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "successful operation"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "HubspotRequest": {
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/StudentProperties"
+        }
+      }
+    },
+    "StudentProperties": {
+      "properties": {
+        "university_id": { "type": "string" },
+        "ApplicantID": { "type": "string" },
+        "ContactID": { "type": "string" },
+        "StudentID": { "type": "string" },
+        "FirstName": { "type": "string" },
+        "LastName": { "type": "string" },
+        "Gender": { "type": "string" },
+        "DateOfBirth": { "type": "string" },
+        "Nationality": { "type": "string" },
+        "CountryOfResidence": { "type": "string" },
+        "EmailAddress": { "type": "string" },
+        "PhoneNumber": { "type": "string" },
+        "MobileNumber": { "type": "string" },
+        "AddressCity": { "type": "string" },
+        "PostCode": { "type": "string" },
+        "Source": { "type": "string" },
+        "AgentName": { "type": "string" },
+        "SubjectAreaCode": { "type": "string" },
+        "FeeStatus": { "type": "string" },
+        "ModeOfStudy": { "type": "string" },
+        "ApplicationStage": { "type": "string" },
+        "StudentStatus": { "type": "string" },
+        "RegistrationStatus": { "type": "string" },
+        "EmailAddress2": { "type": "string" },
+        "Faculty": { "type": "string" },
+        "Course": { "type": "string" },
+        "MetConditionsOfOffer": { "type": "string" },
+        "UnmetConditionsOfOffer": { "type": "string" },
+        "DecisionStatus": { "type": "string" },
+        "ApplicationStartedDate": { "type": "string" },
+        "DepositStatus": { "type": "string" },
+        "FinanceGuaranteed": { "type": "string" },
+        "CasStatus": { "type": "string" },
+        "VisaRequired": { "type": "string" },
+        "IntakeID": { "type": "string" }
+      }
+    }
+  }
+}
